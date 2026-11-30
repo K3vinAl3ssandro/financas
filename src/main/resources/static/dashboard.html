@@ -575,6 +575,150 @@
         background: #cbd5e1;
         border-radius: 10px;
       }
+      /* ===== MODO ESCURO ===== */
+body.dark {
+  --content-bg: #0b1220;
+  --card-bg: #151e2e;
+  --border: #263247;
+  color-scheme: dark;
+}
+
+/* textos escuros -> claros */
+body.dark .topbar-left h1,
+body.dark .card-value,
+body.dark .panel-title,
+body.dark .transaction-name,
+body.dark .budget-name,
+body.dark [style*="color: #1e293b"] {
+  color: #e2e8f0 !important;
+}
+
+/* textos cinza -> cinza claro */
+body.dark .topbar-left p,
+body.dark .card-label,
+body.dark .budget-values,
+body.dark [style*="color: #64748b"] {
+  color: #94a3b8 !important;
+}
+
+/* fundos brancos (modal, selects, botões) */
+body.dark .topbar-btn,
+body.dark [style*="background: white"] {
+  background: #151e2e !important;
+}
+body.dark .notif-dot {
+  border-color: #151e2e;
+}
+
+/* campos de formulário */
+body.dark input,
+body.dark select,
+body.dark input[style],
+body.dark select[style] {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #263247 !important;
+}
+
+/* bordas e etiquetas de categoria */
+body.dark [style*="border: 1px solid #e2e8f0"],
+body.dark [style*="solid #f1f5f9"] {
+  border-color: #263247 !important;
+}
+body.dark [style*="background: #f1f5f9"] {
+  background: #263247 !important;
+  color: #e2e8f0 !important;
+}
+
+/* interruptor */
+.switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 26px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.switch input:checked + .switch-slider {
+  background: var(--primary);
+}
+.switch input:checked + .switch-slider::before {
+  transform: translateX(22px);
+}
+/* ===== PÁGINA CONFIGURAÇÕES ===== */
+.config-panel {
+  padding: 40px;
+}
+.config-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.config-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+.config-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+.config-desc {
+  color: #64748b;
+}
+.config-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  max-width: 520px;
+  margin: 0 auto;
+}
+.config-row-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.config-row-sub {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* modo escuro: textos legíveis */
+body.dark .config-title,
+body.dark .config-row-title {
+  color: #e2e8f0;
+}
+body.dark .config-desc,
+body.dark .config-row-sub,
+body.dark .topbar-left p {
+  color: #94a3b8;
+}
     </style>
   </head>
   <body>
@@ -596,14 +740,6 @@
             <span class="nav-icon">💳</span>
             <span class="nav-label">Transações</span>
           </div>
-          <div class="nav-item" onclick="navigate(this, 'contas')">
-            <span class="nav-icon">🏦</span>
-            <span class="nav-label">Contas</span>
-          </div>
-          <div class="nav-item" onclick="navigate(this, 'cartoes')">
-            <span class="nav-icon">💴</span>
-            <span class="nav-label">Cartões</span>
-          </div>
         </div>
 
         <div class="nav-section">
@@ -616,26 +752,6 @@
             <span class="nav-icon">🎯</span>
             <span class="nav-label">Metas</span>
           </div>
-          <div class="nav-item" onclick="navigate(this, 'fluxo')">
-            <span class="nav-icon">📈</span>
-            <span class="nav-label">Fluxo de Caixa</span>
-          </div>
-        </div>
-
-        <div class="nav-section">
-          <div class="nav-section-title">Análise</div>
-          <div class="nav-item" onclick="navigate(this, 'investimentos')">
-            <span class="nav-icon">📉</span>
-            <span class="nav-label">Investimentos</span>
-          </div>
-          <div class="nav-item" onclick="navigate(this, 'dividas')">
-            <span class="nav-icon">⚠️</span>
-            <span class="nav-label">Dívidas</span>
-          </div>
-          <div class="nav-item" onclick="navigate(this, 'relatorios')">
-            <span class="nav-icon">📄</span>
-            <span class="nav-label">Relatórios</span>
-          </div>
         </div>
 
         <div class="nav-section">
@@ -643,10 +759,6 @@
           <div class="nav-item" onclick="navigate(this, 'alertas')">
             <span class="nav-icon">🔔</span>
             <span class="nav-label">Alertas</span>
-          </div>
-          <div class="nav-item" onclick="navigate(this, 'calendario')">
-            <span class="nav-icon">📅</span>
-            <span class="nav-label">Calendário</span>
           </div>
           <div class="nav-item" onclick="navigate(this, 'configuracoes')">
             <span class="nav-icon">⚙️</span>
@@ -903,7 +1015,6 @@
     </div>
   </div>
 </div>
-        </div>
         <div class="page" id="page-metas">
           <div
             class="panel"
@@ -1037,29 +1148,51 @@
             <div>Visualize contas a vencer e recebimentos.</div>
           </div>
         </div>
-        <div class="page" id="page-configuracoes">
-          <div
-            class="panel"
-            style="padding: 40px; text-align: center; color: #64748b"
-          >
-            <div style="font-size: 48px; margin-bottom: 16px">⚙️</div>
-            <div
-              style="
-                font-size: 18px;
-                font-weight: 700;
-                color: #1e293b;
-                margin-bottom: 8px;
-              "
-            >
-              Configurações
+       <div class="page" id="page-configuracoes">
+          <div class="panel config-panel">
+            <div class="config-head">
+              <div class="config-icon">⚙️</div>
+              <div class="config-title">Configurações</div>
+              <div class="config-desc">
+                Gerencie seu perfil, segurança e preferências.
+              </div>
             </div>
-            <div>Gerencie seu perfil, segurança e preferências.</div>
+
+            <div class="config-row">
+              <div>
+                <div class="config-row-title">Modo escuro</div>
+                <div class="config-row-sub">Deixa o site com cores escuras</div>
+              </div>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  id="toggle-dark"
+                  onchange="alternarTema(this.checked)"
+                />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
     <script>
+      function aplicarTema() {
+  const uid = localStorage.getItem("usuarioId");
+  const escuro = localStorage.getItem("tema_" + uid) === "dark";
+  document.body.classList.toggle("dark", escuro);
+  const t = document.getElementById("toggle-dark");
+  if (t) t.checked = escuro;
+}
+
+function alternarTema(escuro) {
+  const uid = localStorage.getItem("usuarioId");
+  localStorage.setItem("tema_" + uid, escuro ? "dark" : "light");
+  document.body.classList.toggle("dark", escuro);
+}
+
+aplicarTema();
       const pageTitles = {
         dashboard: {
           title: "Dashboard",
@@ -1069,11 +1202,6 @@
           title: "Transações",
           subtitle: "Histórico de receitas e despesas",
         },
-        contas: {
-          title: "Contas",
-          subtitle: "Suas contas bancárias e carteiras",
-        },
-        cartoes: { title: "Cartões", subtitle: "Cartões de crédito e débito" },
         orcamentos: {
           title: "Orçamentos",
           subtitle: "Limites de gastos por categoria",
@@ -1082,21 +1210,7 @@
           title: "Metas Financeiras",
           subtitle: "Acompanhe seus objetivos",
         },
-        fluxo: {
-          title: "Fluxo de Caixa",
-          subtitle: "Entradas e saídas ao longo do tempo",
-        },
-        investimentos: {
-          title: "Investimentos",
-          subtitle: "Carteira e rentabilidade",
-        },
-        dividas: { title: "Dívidas", subtitle: "Empréstimos e financiamentos" },
-        relatorios: { title: "Relatórios", subtitle: "Análises e exportações" },
         alertas: { title: "Alertas", subtitle: "Notificações e lembretes" },
-        calendario: {
-          title: "Calendário Financeiro",
-          subtitle: "Contas a vencer e recebimentos",
-        },
         configuracoes: {
           title: "Configurações",
           subtitle: "Perfil, segurança e preferências",
