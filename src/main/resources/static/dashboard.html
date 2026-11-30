@@ -719,6 +719,23 @@ body.dark .config-row-sub,
 body.dark .topbar-left p {
   color: #94a3b8;
 }
+.pref-bloco { width: 100%; max-width: 520px; margin: 24px auto 0; }
+.pref-linha {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border);
+}
+.pref-linha strong { display: block; color: #1e293b; font-size: 15px; }
+.pref-linha small { display: block; margin-top: 2px; color: #64748b; font-size: 13px; }
+.pref-linha select, .pref-linha input[type="number"] {
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card-bg); color: inherit; width: 150px; flex-shrink: 0;
+}
+
+/* modo escuro */
+body.dark .pref-linha strong, body.dark-mode .pref-linha strong,
+[data-theme="dark"] .pref-linha strong { color: #f1f5f9; }
+body.dark .pref-linha small, body.dark-mode .pref-linha small,
+[data-theme="dark"] .pref-linha small { color: #94a3b8; }
     </style>
   </head>
   <body>
@@ -1157,22 +1174,55 @@ body.dark .topbar-left p {
                 Gerencie seu perfil, segurança e preferências.
               </div>
             </div>
+<div class="pref-bloco">
+  <div class="pref-linha">
+    <div><strong>Modo escuro</strong><small>Deixa o site com cores escuras</small></div>
+    <label class="switch">
+      <input type="checkbox" id="toggle-dark" onchange="alternarTema(this.checked)" />
+      <span class="switch-slider"></span>
+    </label>
+  </div>
 
-            <div class="config-row">
-              <div>
-                <div class="config-row-title">Modo escuro</div>
-                <div class="config-row-sub">Deixa o site com cores escuras</div>
-              </div>
-              <label class="switch">
-                <input
-                  type="checkbox"
-                  id="toggle-dark"
-                  onchange="alternarTema(this.checked)"
-                />
-                <span class="switch-slider"></span>
-              </label>
-            </div>
-          </div>
+  <div class="pref-linha">
+    <div><strong>Moeda</strong><small>Converte todos os valores exibidos</small></div>
+    <select id="pref-moeda" onchange="salvarPref('moeda', this.value)">
+      <option value="BRL">R$ (Real)</option>
+      <option value="USD">US$ (Dólar)</option>
+      <option value="EUR">€ (Euro)</option>
+    </select>
+  </div>
+
+  <div class="pref-linha">
+    <div><strong>Formato de data</strong><small>Como as datas aparecem</small></div>
+    <select id="pref-data" onchange="salvarPref('data', this.value)">
+      <option value="dd/mm/aaaa">dd/mm/aaaa</option>
+      <option value="aaaa-mm-dd">aaaa-mm-dd</option>
+    </select>
+  </div>
+
+  <div class="pref-linha">
+    <div><strong>Página inicial</strong><small>Aba que abre ao entrar</small></div>
+    <select id="pref-pagina" onchange="salvarPref('pagina', this.value)">
+      <option value="dashboard">Dashboard</option>
+      <option value="transacoes">Transações</option>
+      <option value="orcamentos">Orçamentos</option>
+    </select>
+  </div>
+
+  <div class="pref-linha">
+    <div><strong>Início do ciclo mensal</strong><small>Dia em que seu mês financeiro começa</small></div>
+    <input type="number" id="pref-ciclo" min="1" max="28"
+           onchange="salvarPref('ciclo', Number(this.value))" />
+  </div>
+
+  <div class="pref-linha">
+    <div><strong>Ocultar valores</strong><small>Troca os valores por ••••</small></div>
+    <label class="switch">
+      <input type="checkbox" id="pref-ocultar" onchange="salvarPref('ocultar', this.checked)" />
+      <span class="switch-slider"></span>
+    </label>
+  </div>
+</div>
         </div>
       </div>
     </div>
@@ -1772,6 +1822,103 @@ async function removerOrcamento(id) {
         alert('Erro ao remover o limite.');
     }
 }
+// ===== PREFERÊNCIAS =====
+const CHAVE_PREFS = "prefs_" + (localStorage.getItem("usuarioId") || "anon");
+const PREFS_PADRAO = { moeda: "BRL", data: "dd/mm/aaaa", pagina: "dashboard", ciclo: 1, ocultar: false };
+let prefs = { ...PREFS_PADRAO, ...JSON.parse(localStorage.getItem(CHAVE_PREFS) || "{}") };
+
+// Taxas aproximadas de reserva; são atualizadas pela API abaixo
+let taxas = { BRL: 1, USD: 0.19, EUR: 0.16 };
+const LOCALES = { BRL: "pt-BR", USD: "en-US", EUR: "de-DE" };
+
+const RX_BRL = /R\$\s*(-?[\d.]+,\d{2})/g;
+const RX_DMA = /\b(\d{2})\/(\d{2})\/(\d{4})\b/g;
+const RX_ISO = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
+
+function fmtMoeda(valorBRL) {
+  return new Intl.NumberFormat(LOCALES[prefs.moeda], {
+    style: "currency", currency: prefs.moeda,
+  }).format(valorBRL * taxas[prefs.moeda]);
+}
+
+function transformar(txt) {
+  let t = txt.replace(RX_BRL, (_, n) =>
+    prefs.ocultar ? "••••" : fmtMoeda(parseFloat(n.replace(/\./g, "").replace(",", ".")))
+  );
+  t = t.replace(RX_ISO, (_, a, m, d) => `${d}/${m}/${a}`);
+  if (prefs.data === "aaaa-mm-dd") {
+    t = t.replace(RX_DMA, (_, d, m, a) => `${a}-${m}-${d}`);
+  }
+  return t;
+}
+
+const memo = new WeakMap();
+let agendado = false;
+const obs = new MutationObserver(() => {
+  if (agendado) return;
+  agendado = true;
+  requestAnimationFrame(() => { agendado = false; aplicarPrefs(); });
+});
+
+function aplicarPrefs() {
+  obs.disconnect();
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const p = n.parentElement;
+    if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+    let e = memo.get(n);
+    if (!e || n.nodeValue !== e.gerado) e = { orig: n.nodeValue, gerado: n.nodeValue };
+    const novo = transformar(e.orig);
+    if (novo !== n.nodeValue) n.nodeValue = novo;
+    e.gerado = novo;
+    memo.set(n, e);
+  }
+  obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
+function salvarPref(chave, valor) {
+  prefs[chave] = valor;
+  localStorage.setItem(CHAVE_PREFS, JSON.stringify(prefs));
+  aplicarPrefs();
+}
+
+async function carregarTaxas() {
+  try {
+    const r = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL");
+    const d = await r.json();
+    taxas.USD = 1 / parseFloat(d.USDBRL.bid);
+    taxas.EUR = 1 / parseFloat(d.EURBRL.bid);
+    aplicarPrefs();
+  } catch (e) {
+    console.warn("Sem cotação online, usando taxas aproximadas.");
+  }
+}
+
+function abrirPaginaInicial() {
+  const el = document.querySelector(
+    `[data-page="${prefs.pagina}"], [onclick*="${prefs.pagina}"]`
+  );
+  if (el) el.click();
+}
+
+// Ciclo mensal: início do ciclo atual (para usar nos filtros por mês)
+function inicioCicloAtual(hoje = new Date()) {
+  const d = new Date(hoje.getFullYear(), hoje.getMonth(), prefs.ciclo);
+  if (hoje.getDate() < prefs.ciclo) d.setMonth(d.getMonth() - 1);
+  return d;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("pref-moeda").value = prefs.moeda;
+  document.getElementById("pref-data").value = prefs.data;
+  document.getElementById("pref-pagina").value = prefs.pagina;
+  document.getElementById("pref-ciclo").value = prefs.ciclo;
+  document.getElementById("pref-ocultar").checked = prefs.ocultar;
+  aplicarPrefs();
+  carregarTaxas();
+  abrirPaginaInicial();
+});
     </script>
     <!-- Botão Flutuante -->
 <button onclick="abrirModal()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #1a73e8; color: white; border: none; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
