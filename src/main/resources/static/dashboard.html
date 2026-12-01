@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>S/Ideia - Gestão Financeira</title>
+    <title>Sinanca - Gestão Financeira</title>
     <style>
       * {
         margin: 0;
@@ -36,7 +36,6 @@
         overflow: hidden;
       }
 
-      /* ===== SIDEBAR ===== */
       .sidebar {
         width: 260px;
         background: var(--sidebar-bg);
@@ -234,7 +233,6 @@
         white-space: nowrap;
       }
 
-      /*  TOGGLE BUTTON */
       .toggle-btn {
         position: fixed;
         left: 248px;
@@ -260,7 +258,6 @@
         left: 58px;
       }
 
-      /*  MAIN CONTENT */
       .main-content {
         margin-left: 260px;
         flex: 1;
@@ -275,7 +272,6 @@
         margin-left: 70px;
       }
 
-      /* ===== TOPBAR ===== */
       .topbar {
         background: var(--card-bg);
         border-bottom: 1px solid var(--border);
@@ -336,14 +332,12 @@
         border: 2px solid white;
       }
 
-      /* PAGE CONTENT */
       .page-content {
         flex: 1;
         overflow-y: auto;
         padding: 28px;
       }
 
-      /* CARDS SUMMARY */
       .cards-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -423,7 +417,6 @@
         color: var(--red);
       }
 
-      /* ===== BOTTOM GRID ===== */
       .bottom-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -458,7 +451,6 @@
         font-weight: 500;
       }
 
-      /* ===== TRANSACTIONS ===== */
       .transaction-list {
         padding: 8px 0;
       }
@@ -515,7 +507,6 @@
         color: var(--red);
       }
 
-      /* ===== BUDGET BARS ===== */
       .budget-list {
         padding: 16px 22px;
         display: flex;
@@ -556,7 +547,6 @@
         transition: width 1s ease;
       }
 
-      /* PAGES (hidden) */
       .page {
         display: none;
       }
@@ -564,7 +554,6 @@
         display: block;
       }
 
-      /* SCROLLBAR */
       ::-webkit-scrollbar {
         width: 6px;
       }
@@ -575,7 +564,7 @@
         background: #cbd5e1;
         border-radius: 10px;
       }
-      /* ===== MODO ESCURO ===== */
+
 body.dark {
   --content-bg: #0b1220;
   --card-bg: #151e2e;
@@ -584,7 +573,6 @@ body.dark {
   color-scheme: dark;
 }
 
-/* textos escuros -> claros */
 body.dark .topbar-left h1,
 body.dark .card-value,
 body.dark .panel-title,
@@ -594,7 +582,6 @@ body.dark [style*="color: #1e293b"] {
   color: #e2e8f0 !important;
 }
 
-/* textos cinza -> cinza claro */
 body.dark .topbar-left p,
 body.dark .card-label,
 body.dark .budget-values,
@@ -602,7 +589,6 @@ body.dark [style*="color: #64748b"] {
   color: #94a3b8 !important;
 }
 
-/* fundos brancos (modal, selects, botões) */
 body.dark .topbar-btn,
 body.dark [style*="background: white"] {
   background: #151e2e !important;
@@ -611,7 +597,6 @@ body.dark .notif-dot {
   border-color: #151e2e;
 }
 
-/* campos de formulário */
 body.dark input,
 body.dark select,
 body.dark input[style],
@@ -621,7 +606,6 @@ body.dark select[style] {
   border-color: #263247 !important;
 }
 
-/* bordas e etiquetas de categoria */
 body.dark [style*="border: 1px solid #e2e8f0"],
 body.dark [style*="solid #f1f5f9"] {
   border-color: #263247 !important;
@@ -631,7 +615,6 @@ body.dark [style*="background: #f1f5f9"] {
   color: #e2e8f0 !important;
 }
 
-/* interruptor */
 .switch {
   position: relative;
   width: 48px;
@@ -668,7 +651,6 @@ body.dark [style*="background: #f1f5f9"] {
 .switch input:checked + .switch-slider::before {
   transform: translateX(22px);
 }
-/* ===== PÁGINA CONFIGURAÇÕES ===== */
 .config-panel {
   padding: 40px;
 }
@@ -710,7 +692,6 @@ body.dark [style*="background: #f1f5f9"] {
   margin-top: 2px;
 }
 
-/* modo escuro: textos legíveis */
 body.dark .config-title,
 body.dark .config-row-title {
   color: #e2e8f0;
@@ -732,7 +713,6 @@ body.dark .topbar-left p {
   background: var(--card-bg); color: inherit; width: 150px; flex-shrink: 0;
 }
 
-/* modo escuro */
 body.dark .pref-linha strong, body.dark-mode .pref-linha strong,
 [data-theme="dark"] .pref-linha strong { color: #f1f5f9; }
 body.dark .pref-linha small, body.dark-mode .pref-linha small,
@@ -760,11 +740,10 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
     </style>
   </head>
   <body>
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-logo">
         <div class="logo-icon">💰</div>
-        <span class="logo-text">S/Ideia</span>
+        <span class="logo-text">Sinanca</span>
       </div>
 
       <nav class="sidebar-nav">
@@ -815,15 +794,11 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
         </div>
       </div>
     </aside>
-
-    <!-- TOGGLE BUTTON -->
     <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">
       ◀
     </button>
 
-    <!-- MAIN CONTENT -->
     <div class="main-content" id="mainContent">
-      <!-- TOPBAR -->
       <div class="topbar">
         <div class="topbar-left">
           <h1 id="pageTitle">Dashboard</h1>
@@ -839,9 +814,7 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
         </div>
       </div>
 
-      <!-- PAGE CONTENT -->
       <div class="page-content">
-       <!-- DASHBOARD PAGE -->
 <div class="page active" id="page-dashboard">
   <div class="cards-grid">
     <div class="summary-card">
@@ -884,7 +857,6 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
       <span class="panel-title">Últimas Transações</span>
     </div>
     <div class="transaction-list" id="lista-transacoes">
-      <!-- Preenchido pelo JavaScript -->
       <div style="padding: 40px; text-align: center; color: #94a3b8; font-size: 14px;">
         Nenhuma transação ainda.
       </div>
@@ -896,7 +868,6 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
       <span class="panel-title">Orçamento por Categoria</span>
     </div>
     <div class="budget-list" id="lista-orcamento">
-      <!-- Preenchido pelo JavaScript -->
       <div style="padding: 40px; text-align: center; color: #94a3b8; font-size: 14px;">
         Nenhuma despesa registrada ainda.
       </div>
@@ -904,10 +875,6 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
   </div>
 </div>
 </div>
-        <!-- FIM page-dashboard -->
-
-        <!-- OUTRAS PÁGINAS (placeholder) -->
-        <!-- PÁGINA DE TRANSAÇÕES -->
         <div class="page" id="page-transacoes">
           <div class="panel">
             <div class="panel-header">
@@ -928,7 +895,6 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
                   </tr>
                 </thead>
                 <tbody id="corpo-tabela-transacoes">
-                  <!-- preenchido pelo JS -->
                 </tbody>
               </table>
             </div>
@@ -974,8 +940,6 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
         </div>
         <div class="page" id="page-orcamentos">
   <div style="display: grid; grid-template-columns: 360px 1fr; gap: 20px;">
-    
-    <!-- Formulário -->
     <div class="panel">
       <div class="panel-header">
         <span class="panel-title">Definir limite</span>
@@ -1036,7 +1000,6 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
       </form>
     </div>
 
-    <!-- Lista -->
     <div class="panel">
       <div class="panel-header">
         <span class="panel-title">Meus limites deste mês</span>
@@ -1230,7 +1193,7 @@ body.dark-mode .meta-card, body.dark-mode .alerta-item,
         </div>
       </div>
     </div>
-
+</div>
     <script>
       function aplicarTema() {
   const uid = localStorage.getItem("usuarioId");
@@ -1316,17 +1279,14 @@ if (page === "alertas") {
         btn.classList.toggle("collapsed");
         btn.textContent = sidebar.classList.contains("collapsed") ? "▶" : "◀";
       }
-      // Carrega o nome do usuário logado
       const nomeUsuario = localStorage.getItem("usuarioNome");
 
       if (!nomeUsuario) {
-        // Se não estiver logado, volta para o login
+
         window.location.href = "index.html";
       } else {
-        // Exibe o nome no rodapé da sidebar
         document.getElementById("user-name").textContent = nomeUsuario;
 
-        // Gera as iniciais para o avatar (ex: "João Silva" → "JS")
         const iniciais = nomeUsuario
           .split(" ")
           .map((p) => p[0])
@@ -1337,52 +1297,84 @@ if (page === "alertas") {
       }
 
       function logout() {
-        localStorage.removeItem("usuarioNome");
-        window.location.href = "index.html";
+      localStorage.removeItem("usuarioNome");
+      localStorage.removeItem("usuarioId");
+      window.location.href = "index.html";
       }
+      
+let editandoId = null;
+let transacoesCache = [];
+
+function hojeLocal() {
+  const h = new Date();
+  return `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`;
+}
+
 function abrirModal() {
-    document.getElementById('modalTransacao').style.display = 'flex';
+  editandoId = null;
+  document.getElementById('formTransacao').reset();
+  document.getElementById('modal-titulo').textContent = 'Nova Transação';
+  document.getElementById('data-trans').value = hojeLocal();
+  document.getElementById('modalTransacao').style.display = 'flex';
+}
+
+function editarTransacao(id) {
+  const t = transacoesCache.find(x => x.id === id);
+  if (!t) return;
+  editandoId = id;
+  document.getElementById('modal-titulo').textContent = 'Editar Transação';
+  document.getElementById('desc').value = t.descricao;
+  document.getElementById('valor-trans').value = t.valor;
+  document.getElementById('tipo-trans').value = t.tipo;
+  document.getElementById('cat-trans').value = t.categoria;
+  document.getElementById('data-trans').value = String(t.data).substring(0, 10);
+  document.getElementById('modalTransacao').style.display = 'flex';
 }
 
 function fecharModal() {
-    document.getElementById('modalTransacao').style.display = 'none';
-    document.getElementById('formTransacao').reset(); // Limpa os campos
+  editandoId = null;
+  document.getElementById('modalTransacao').style.display = 'none';
+  document.getElementById('formTransacao').reset();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('formTransacao').addEventListener('submit', async (e) => {
-        e.preventDefault();
+  document.getElementById('formTransacao').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const usuarioId = localStorage.getItem('usuarioId');
 
-        const usuarioId = localStorage.getItem('usuarioId');
+    const dados = {
+      descricao: document.getElementById('desc').value,
+      valor: parseFloat(document.getElementById('valor-trans').value),
+      tipo: document.getElementById('tipo-trans').value,
+      categoria: document.getElementById('cat-trans').value,
+      data: document.getElementById('data-trans').value
+    };
 
-        const dados = {
-            descricao: document.getElementById('desc').value,
-            valor: parseFloat(document.getElementById('valor-trans').value),
-            tipo: document.getElementById('tipo-trans').value,
-            categoria: document.getElementById('cat-trans').value,
-            data: new Date().toISOString().split('T')[0]
-        };
+    const url = editandoId
+      ? `/api/transacoes/${editandoId}?usuarioId=${usuarioId}`
+      : `/api/transacoes?usuarioId=${usuarioId}`;
 
-        try {
-            const response = await fetch(`/api/transacoes?usuarioId=${usuarioId}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(dados)
-            });
+    try {
+      const response = await fetch(url, {
+        method: editandoId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados)
+      });
 
-            if (response.ok) {
-                alert('Transação salva com sucesso!');
-                fecharModal();
-                carregarDadosDashboard();
-                carregarPaginaTransacoes();
-            } else {
-                alert('Erro ao salvar. Verifique se você está logado corretamente.');
-            }
-        } catch (error) {
-            console.error('Erro:', error);
-            alert('Erro de conexão com o servidor.');
-        }
-    });
+      if (response.ok) {
+        alert(editandoId ? 'Transação atualizada!' : 'Transação salva com sucesso!');
+        fecharModal();
+        carregarDadosDashboard();
+        carregarPaginaTransacoes();
+        carregarMetas();
+      } else {
+        alert('Erro ao salvar. Verifique se você está logado corretamente.');
+      }
+    } catch (error) {
+      console.error('Erro:', error);
+      alert('Erro de conexão com o servidor.');
+    }
+  });
 });
 async function carregarDadosDashboard() {
     const usuarioId = localStorage.getItem('usuarioId');
@@ -1395,13 +1387,10 @@ async function carregarDadosDashboard() {
         if (!transacoes || transacoes.length === 0) return;
 
         const formatar = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-        // Mês atual
         const agora = new Date();
         const mesAtual = agora.getMonth();
         const anoAtual = agora.getFullYear();
 
-        // Mês anterior
         const mesAnterior = mesAtual === 0 ? 11 : mesAtual - 1;
         const anoAnterior = mesAtual === 0 ? anoAtual - 1 : anoAtual;
 
@@ -1425,13 +1414,11 @@ async function carregarDadosDashboard() {
         const saldoAtual = receitasAtual - despesasAtual;
         const saldoAnterior = receitasAnterior - despesasAnterior;
 
-        // Atualiza os valores
         document.getElementById('saldo-total').textContent = formatar(saldoAtual);
         document.getElementById('receitas-mes').textContent = formatar(receitasAtual);
         document.getElementById('despesas-mes').textContent = formatar(despesasAtual);
         document.getElementById('economia-mes').textContent = formatar(saldoAtual);
 
-        // Função que só mostra a variação se houver dados do mês anterior
         function mostrarVariacao(elId, valorAtual, valorAnterior) {
             if (valorAnterior === 0) return;
 
@@ -1465,7 +1452,6 @@ if (transacoes.length === 0) {
         'Receita':     { icon: '💼', bg: '#dcfce7' },
     };
 
-    // Pega as 5 mais recentes
     const recentes = [...transacoes]
         .sort((a, b) => new Date(b.data) - new Date(a.data))
         .slice(0, 5);
@@ -1493,7 +1479,6 @@ if (transacoes.length === 0) {
 const listaOrc = document.getElementById('lista-orcamento');
 const despesasPorCategoria = {};
 
-// Soma somente as despesas do mês atual, separadas por categoria
 transacoes.forEach(t => {
     const data = new Date(t.data + 'T00:00:00');
 
@@ -1508,7 +1493,6 @@ transacoes.forEach(t => {
 });
 
 try {
-    // Busca do Java os limites cadastrados para o usuário
     const respostaOrcamentos = await fetch(
         `/api/orcamentos?usuarioId=${usuarioId}`
     );
@@ -1519,7 +1503,6 @@ try {
 
     const orcamentos = await respostaOrcamentos.json();
 
-    // Guarda os limites cadastrados do mês/ano atual
     const limitesPorCategoria = {};
 
     orcamentos.forEach(orcamento => {
@@ -1545,12 +1528,10 @@ try {
             const gasto = despesasPorCategoria[categoria];
             const limite = limitesPorCategoria[categoria] || 0;
 
-            // Percentual de uso do limite: nunca passa visualmente de 100%
             const percentual = limite > 0
                 ? Math.min((gasto / limite) * 100, 100).toFixed(0)
                 : 0;
 
-            // Vermelho quando ultrapassa o limite, verde caso contrário
             const cor = limite > 0 && gasto > limite
                 ? '#ef4444'
                 : '#22c55e';
@@ -1613,6 +1594,7 @@ async function carregarPaginaTransacoes() {
     try {
         const response = await fetch(`/api/transacoes?usuarioId=${usuarioId}`);
         const transacoes = await response.json();
+        transacoesCache = transacoes || [];
 
         if (!transacoes || transacoes.length === 0) {
             corpo.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px; color: #94a3b8;">Nenhuma transação encontrada.</td></tr>';
@@ -1634,7 +1616,8 @@ async function carregarPaginaTransacoes() {
                 <td style="padding: 14px; color: ${corValor}; font-size: 12px; font-weight: 600;">${t.tipo}</td>
                 <td style="padding: 14px; color: ${corValor}; font-weight: 700;">${sinal} ${t.valor.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}</td>
                 <td style="padding: 14px; text-align: right;">
-                    <button onclick="deletarTransacao(${t.id})" style="background: none; border: none; cursor: pointer; font-size: 18px;">🗑️</button>
+                <button onclick="editarTransacao(${t.id})" title="Editar" style="background: none; border: none; cursor: pointer; font-size: 18px;">✏️</button>
+                <button onclick="deletarTransacao(${t.id})" title="Excluir" style="background: none; border: none; cursor: pointer; font-size: 18px;">🗑️</button>
                 </td>
             </tr>`;
         }).join("");
@@ -1707,7 +1690,6 @@ async function carregarPaginaOrcamentos() {
 
         const todosOrcamentos = await resposta.json();
 
-        // Mostra somente os limites cadastrados no mês atual
         const orcamentosDoMes = todosOrcamentos.filter(orcamento =>
             orcamento.mes === mesAtual &&
             orcamento.ano === anoAtual
@@ -1798,10 +1780,8 @@ document.getElementById('formOrcamento').addEventListener('submit', async (event
 
     await definirOrcamento(categoria, valorLimite);
 
-    // Limpa o formulário após salvar
     document.getElementById('formOrcamento').reset();
 
-    // Atualiza a lista da própria página
     await carregarPaginaOrcamentos();
 });
 async function removerOrcamento(id) {
@@ -1834,12 +1814,11 @@ async function removerOrcamento(id) {
         alert('Erro ao remover o limite.');
     }
 }
-// ===== PREFERÊNCIAS =====
+
 const CHAVE_PREFS = "prefs_" + (localStorage.getItem("usuarioId") || "anon");
 const PREFS_PADRAO = { moeda: "BRL", data: "dd/mm/aaaa", pagina: "dashboard", ciclo: 1, ocultar: false };
 let prefs = { ...PREFS_PADRAO, ...JSON.parse(localStorage.getItem(CHAVE_PREFS) || "{}") };
 
-// Taxas aproximadas de reserva; são atualizadas pela API abaixo
 let taxas = { BRL: 1, USD: 0.19, EUR: 0.16 };
 const LOCALES = { BRL: "pt-BR", USD: "en-US", EUR: "de-DE" };
 
@@ -1914,7 +1893,6 @@ function abrirPaginaInicial() {
   if (el) el.click();
 }
 
-// Ciclo mensal: início do ciclo atual (para usar nos filtros por mês)
 function inicioCicloAtual(hoje = new Date()) {
   const d = new Date(hoje.getFullYear(), hoje.getMonth(), prefs.ciclo);
   if (hoje.getDate() < prefs.ciclo) d.setMonth(d.getMonth() - 1);
@@ -1931,7 +1909,6 @@ document.addEventListener("DOMContentLoaded", () => {
   carregarTaxas();
   abrirPaginaInicial();
 });
-// ===== METAS E ALERTAS =====
 const uidMeta = () => localStorage.getItem("usuarioId");
 const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -2031,18 +2008,15 @@ async function excluirAlerta(id) {
   carregarAlertas();
 }
 
-// Verifica as metas ao abrir o site e ao entrar na aba Metas
 document.addEventListener("DOMContentLoaded", carregarMetas);
     </script>
-    <!-- Botão Flutuante -->
 <button onclick="abrirModal()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #1a73e8; color: white; border: none; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
     <i class="fas fa-plus">+</i>
 </button>
 
-<!-- Modal de Cadastro -->
 <div id="modalTransacao" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1001; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
     <div style="background: white; padding: 32px; border-radius: 20px; width: 400px; max-width: 90%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
-        <h2 style="margin-bottom: 24px; font-size: 20px; font-weight: 700; color: #1e293b;">Nova Transação</h2>
+        <h2 id="modal-titulo" style="margin-bottom: 24px; font-size: 20px; font-weight: 700; color: #1e293b;">Nova Transação</h2>
         
         <form id="formTransacao" style="display: flex; flex-direction: column; gap: 16px;">
             <div>
@@ -2054,7 +2028,10 @@ document.addEventListener("DOMContentLoaded", carregarMetas);
                 <label style="display: block; font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 6px;">Valor (R$)</label>
                 <input type="number" step="0.01" id="valor-trans" placeholder="0,00" required style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; outline: none;">
             </div>
-
+            <div>
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 6px;">Data</label>
+                <input type="date" id="data-trans" required style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; outline: none;">
+            </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                 <div>
                     <label style="display: block; font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 6px;">Tipo</label>

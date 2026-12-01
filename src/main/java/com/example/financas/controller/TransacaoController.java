@@ -21,7 +21,6 @@ public class TransacaoController {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // Salvar nova transação
     @PostMapping
     public ResponseEntity<?> salvar(@RequestBody Transacao transacao, @RequestParam Long usuarioId) {
         Optional<Usuario> usuarioOpt = usuarioRepository.findById(usuarioId);
@@ -33,7 +32,6 @@ public class TransacaoController {
         return ResponseEntity.ok(salva);
     }
 
-    // Listar transações de um usuário
     @GetMapping
     public ResponseEntity<?> listar(@RequestParam Long usuarioId) {
         Optional<Usuario> usuarioOpt = usuarioRepository.findById(usuarioId);
@@ -44,7 +42,6 @@ public class TransacaoController {
         return ResponseEntity.ok(transacoes);
     }
 
-    // Deletar transação
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deletar(@PathVariable Long id, @RequestParam Long usuarioId) {
         Optional<Transacao> transacaoOpt = transacaoService.buscarPorId(id);
@@ -58,7 +55,6 @@ public class TransacaoController {
         return ResponseEntity.ok().build();
     }
 
-    // Editar transação
     @PutMapping("/{id}")
     public ResponseEntity<?> editar(@PathVariable Long id, @RequestParam Long usuarioId, @RequestBody Transacao dadosNovos) {
         Optional<Transacao> transacaoOpt = transacaoService.buscarPorId(id);

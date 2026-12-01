@@ -8,6 +8,5 @@ import java.util.Optional;
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     
-    // Aqui permite buscar um usuário pelo e-mail
     Optional<Usuario> findByEmail(String email);
 }
