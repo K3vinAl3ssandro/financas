@@ -580,6 +580,7 @@ body.dark {
   --content-bg: #0b1220;
   --card-bg: #151e2e;
   --border: #263247;
+  color: #e2e8f0;
   color-scheme: dark;
 }
 
@@ -736,6 +737,26 @@ body.dark .pref-linha strong, body.dark-mode .pref-linha strong,
 [data-theme="dark"] .pref-linha strong { color: #f1f5f9; }
 body.dark .pref-linha small, body.dark-mode .pref-linha small,
 [data-theme="dark"] .pref-linha small { color: #94a3b8; }
+
+.meta-card, .alerta-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; margin-bottom: 10px;
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+  color: #1e293b;
+}
+body.dark .meta-card, body.dark .alerta-item,
+body.dark-mode .meta-card, body.dark-mode .alerta-item,
+[data-theme="dark"] .meta-card, [data-theme="dark"] .alerta-item { color: #f1f5f9; }
+.meta-info { flex: 1; }
+.meta-info small { display: block; opacity: 0.7; margin: 2px 0 8px; }
+.meta-barra { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.meta-barra > div { height: 100%; background: var(--primary); transition: width .4s; }
+.meta-barra.ok > div { background: var(--green); }
+.btn-x {
+  border: none; background: transparent; color: #94a3b8; cursor: pointer;
+  font-size: 18px; line-height: 1; padding: 4px 8px; border-radius: 6px;
+}
+.btn-x:hover { color: var(--red); background: rgba(239,68,68,.12); }
     </style>
   </head>
   <body>
@@ -1033,22 +1054,21 @@ body.dark .pref-linha small, body.dark-mode .pref-linha small,
   </div>
 </div>
         <div class="page" id="page-metas">
-          <div
-            class="panel"
-            style="padding: 40px; text-align: center; color: #64748b"
-          >
-            <div style="font-size: 48px; margin-bottom: 16px">🎯</div>
-            <div
-              style="
-                font-size: 18px;
-                font-weight: 700;
-                color: #1e293b;
-                margin-bottom: 8px;
-              "
-            >
-              Metas
+          <div class="pref-bloco" style="max-width: 640px">
+            <div class="panel" style="padding: 20px">
+              <strong>Nova meta</strong>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px">
+                <input id="meta-titulo" placeholder="Ex: Ganhar mais 500 em receita" style="flex:2; min-width:200px; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--card-bg); color:inherit" />
+                <select id="meta-tipo" style="padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--card-bg); color:inherit">
+                  <option value="RECEITA">Receita do mês</option>
+                  <option value="ECONOMIA">Economia do mês</option>
+                </select>
+                <input id="meta-valor" type="number" min="1" step="0.01" placeholder="Valor (R$)" style="width:120px; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--card-bg); color:inherit" />
+                <input id="meta-mes" type="month" style="padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--card-bg); color:inherit" />
+                <button onclick="criarMeta()" style="padding:8px 16px; border:none; border-radius:8px; background:var(--primary); color:#fff; cursor:pointer">Adicionar</button>
+              </div>
             </div>
-            <div>Acompanhe o progresso das suas metas financeiras.</div>
+            <div id="lista-metas" style="margin-top:16px"></div>
           </div>
         </div>
         <div class="page" id="page-fluxo">
@@ -1128,23 +1148,7 @@ body.dark .pref-linha small, body.dark-mode .pref-linha small,
           </div>
         </div>
         <div class="page" id="page-alertas">
-          <div
-            class="panel"
-            style="padding: 40px; text-align: center; color: #64748b"
-          >
-            <div style="font-size: 48px; margin-bottom: 16px">🔔</div>
-            <div
-              style="
-                font-size: 18px;
-                font-weight: 700;
-                color: #1e293b;
-                margin-bottom: 8px;
-              "
-            >
-              Alertas
-            </div>
-            <div>Veja notificações e lembretes financeiros.</div>
-          </div>
+          <div id="lista-alertas" style="max-width: 640px"></div>
         </div>
         <div class="page" id="page-calendario">
           <div
@@ -1293,6 +1297,14 @@ aplicarTema();
 if (page === "orcamentos") {
   carregarPaginaOrcamentos();
 }
+if (page === "metas") {
+  carregarMetas();
+}
+
+if (page === "alertas") {
+  carregarAlertas();
+}
+
 }
 
       function toggleSidebar() {
@@ -1919,6 +1931,108 @@ document.addEventListener("DOMContentLoaded", () => {
   carregarTaxas();
   abrirPaginaInicial();
 });
+// ===== METAS E ALERTAS =====
+const uidMeta = () => localStorage.getItem("usuarioId");
+const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+async function calcularProgresso(meta) {
+  const r = await fetch(`/api/transacoes?usuarioId=${uidMeta()}`);
+  const transacoes = await r.json();
+  const prefixo = `${meta.ano}-${String(meta.mes).padStart(2, "0")}`;
+  let receita = 0, despesa = 0;
+  transacoes.forEach((t) => {
+    if (!String(t.data).startsWith(prefixo)) return;
+    if (String(t.tipo).toUpperCase().startsWith("RECEITA")) receita += Number(t.valor);
+    else despesa += Number(t.valor);
+  });
+  return meta.tipo === "RECEITA" ? receita : receita - despesa;
+}
+
+let carregandoMetas = false;
+
+async function carregarMetas() {
+  const el = document.getElementById("lista-metas");
+  if (!el || carregandoMetas) return;
+  carregandoMetas = true;
+  try {
+    const metas = await (await fetch(`/api/metas?usuarioId=${uidMeta()}`)).json();
+    if (!metas.length) {
+      el.innerHTML = `<p style="opacity:.7; text-align:center; padding:24px">Nenhuma meta ainda.</p>`;
+      carregarAlertas();
+      return;
+    }
+    let html = "";
+    for (const m of metas) {
+      const atual = await calcularProgresso(m);
+      const pct = Math.max(0, Math.min(100, (atual / m.valorAlvo) * 100));
+      if (atual >= m.valorAlvo && !m.concluida) {
+        await fetch(`/api/metas/${m.id}/concluir?usuarioId=${uidMeta()}`, { method: "POST" });
+        m.concluida = true;
+      }
+      html += `
+        <div class="meta-card">
+          <div class="meta-info">
+            <strong>${m.concluida ? "✅ " : ""}${m.titulo}</strong>
+            <small>${m.tipo === "RECEITA" ? "Receita" : "Economia"} ·
+              ${String(m.mes).padStart(2, "0")}/${m.ano} ·
+              ${brl(Math.max(0, atual))} de ${brl(m.valorAlvo)} (${pct.toFixed(0)}%)</small>
+            <div class="meta-barra ${m.concluida ? "ok" : ""}"><div style="width:${pct}%"></div></div>
+          </div>
+          <button class="btn-x" title="Excluir meta" onclick="excluirMeta(${m.id})">✕</button>
+        </div>`;
+    }
+    el.innerHTML = html;
+    carregarAlertas();
+  } finally {
+    carregandoMetas = false;
+  }
+}
+
+async function criarMeta() {
+  const titulo = document.getElementById("meta-titulo").value.trim();
+  const tipo = document.getElementById("meta-tipo").value;
+  const valorAlvo = parseFloat(document.getElementById("meta-valor").value);
+  const [ano, mes] = (document.getElementById("meta-mes").value || "").split("-").map(Number);
+  if (!titulo || !valorAlvo || !ano) return alert("Preencha título, valor e mês.");
+
+  await fetch(`/api/metas?usuarioId=${uidMeta()}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ titulo, tipo, valorAlvo, mes, ano }),
+  });
+  ["meta-titulo", "meta-valor", "meta-mes"].forEach((id) => (document.getElementById(id).value = ""));
+  carregarMetas();
+}
+
+async function excluirMeta(id) {
+  if (!confirm("Excluir esta meta?")) return;
+  await fetch(`/api/metas/${id}?usuarioId=${uidMeta()}`, { method: "DELETE" });
+  carregarMetas();
+}
+
+async function carregarAlertas() {
+  const el = document.getElementById("lista-alertas");
+  if (!el) return;
+  const alertas = await (await fetch(`/api/alertas?usuarioId=${uidMeta()}`)).json();
+  el.innerHTML = alertas.length
+    ? alertas.map((a) => `
+        <div class="alerta-item">
+          <div>
+            <div>${a.mensagem}</div>
+            <small style="opacity:.6">${new Date(a.criadoEm).toLocaleString("pt-BR")}</small>
+          </div>
+          <button class="btn-x" title="Excluir alerta" onclick="excluirAlerta(${a.id})">✕</button>
+        </div>`).join("")
+    : `<p style="opacity:.7; text-align:center; padding:24px">Nenhum alerta.</p>`;
+}
+
+async function excluirAlerta(id) {
+  await fetch(`/api/alertas/${id}?usuarioId=${uidMeta()}`, { method: "DELETE" });
+  carregarAlertas();
+}
+
+// Verifica as metas ao abrir o site e ao entrar na aba Metas
+document.addEventListener("DOMContentLoaded", carregarMetas);
     </script>
     <!-- Botão Flutuante -->
 <button onclick="abrirModal()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #1a73e8; color: white; border: none; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
